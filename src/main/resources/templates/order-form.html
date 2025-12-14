@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма создания отчета о заказе</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-file-earmark-spreadsheet"></i> СТО Reports
+            </a>
+            <a href="/" class="btn btn-light btn-sm">
+                <i class="bi bi-house"></i> Главная
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0">
+                            <i class="bi bi-file-text"></i> Форма создания отчета о заказе
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{/reports/order}" th:object="${orderForm}" method="post">
+                            <!-- Информация о заказе -->
+                            <div class="card mb-3">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">Информация о заказе</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3">
+                                            <label for="orderNumber" class="form-label">Номер заказа <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="orderNumber" 
+                                                   th:field="*{orderNumber}" required>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="orderDate" class="form-label">Дата заказа <span class="text-danger">*</span></label>
+                                            <input type="datetime-local" class="form-control" id="orderDate" 
+                                                   th:field="*{orderDate}" required>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="status" class="form-label">Статус <span class="text-danger">*</span></label>
+                                            <select class="form-select" id="status" th:field="*{status}" required>
+                                                <option value="Принят">Принят</option>
+                                                <option value="В работе">В работе</option>
+                                                <option value="Выполнено">Выполнено</option>
+                                                <option value="Отменен">Отменен</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="orderPrice" class="form-label">Стоимость заказа (₽)</label>
+                                        <input type="number" step="0.01" class="form-control" id="orderPrice" 
+                                               th:field="*{orderPrice}">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="description" class="form-label">Описание</label>
+                                        <textarea class="form-control" id="description" rows="3" th:field="*{description}"></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="completionDate" class="form-label">Дата завершения</label>
+                                        <input type="datetime-local" class="form-control" id="completionDate" 
+                                               th:field="*{completionDate}">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Информация о клиенте -->
+                            <div class="card mb-3">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">Информация о клиенте</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="clientFullName" class="form-label">ФИО <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="clientFullName" 
+                                                   th:field="*{clientFullName}" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="clientPhone" class="form-label">Телефон <span class="text-danger">*</span></label>
+                                            <input type="tel" class="form-control" id="clientPhone" 
+                                                   th:field="*{clientPhone}" required>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="clientEmail" class="form-label">Email</label>
+                                            <input type="email" class="form-control" id="clientEmail" 
+                                                   th:field="*{clientEmail}">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="clientAddress" class="form-label">Адрес</label>
+                                            <input type="text" class="form-control" id="clientAddress" 
+                                                   th:field="*{clientAddress}">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Информация о транспортном средстве -->
+                            <div class="card mb-3">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">Информация о транспортном средстве</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3">
+                                            <label for="vehicleBrand" class="form-label">Марка <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="vehicleBrand" 
+                                                   th:field="*{vehicleBrand}" required>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="vehicleModel" class="form-label">Модель <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="vehicleModel" 
+                                                   th:field="*{vehicleModel}" required>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="vehicleLicensePlate" class="form-label">Гос. номер <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="vehicleLicensePlate" 
+                                                   th:field="*{vehicleLicensePlate}" required>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="vehicleYear" class="form-label">Год выпуска</label>
+                                            <input type="number" class="form-control" id="vehicleYear" 
+                                                   th:field="*{vehicleYear}" min="1900" max="2030">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="vehicleVin" class="form-label">VIN</label>
+                                            <input type="text" class="form-control" id="vehicleVin" 
+                                                   th:field="*{vehicleVin}">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Информация об услуге -->
+                            <div class="card mb-3">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">Информация об услуге</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="serviceName" class="form-label">Название услуги <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="serviceName" 
+                                                   th:field="*{serviceName}" required>
+                                        </div>
+                                        <div class="col-md-3 mb-3">
+                                            <label for="servicePrice" class="form-label">Цена (₽) <span class="text-danger">*</span></label>
+                                            <input type="number" step="0.01" class="form-control" id="servicePrice" 
+                                                   th:field="*{servicePrice}" required>
+                                        </div>
+                                        <div class="col-md-3 mb-3">
+                                            <label for="serviceDuration" class="form-label">Длительность (мин)</label>
+                                            <input type="number" class="form-control" id="serviceDuration" 
+                                                   th:field="*{serviceDuration}" min="0">
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="serviceDescription" class="form-label">Описание услуги</label>
+                                        <textarea class="form-control" id="serviceDescription" rows="2" 
+                                                  th:field="*{serviceDescription}"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Информация о сотруднике -->
+                            <div class="card mb-3">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">Информация о мастере</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3">
+                                            <label for="employeeFullName" class="form-label">ФИО <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="employeeFullName" 
+                                                   th:field="*{employeeFullName}" required>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="employeePosition" class="form-label">Должность</label>
+                                            <input type="text" class="form-control" id="employeePosition" 
+                                                   th:field="*{employeePosition}">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="employeePhone" class="form-label">Телефон</label>
+                                            <input type="tel" class="form-control" id="employeePhone" 
+                                                   th:field="*{employeePhone}">
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="employeeSpecialization" class="form-label">Специализация</label>
+                                        <input type="text" class="form-control" id="employeeSpecialization" 
+                                               th:field="*{employeeSpecialization}">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4">
+                                <a href="/" class="btn btn-secondary">
+                                    <i class="bi bi-arrow-left"></i> Назад
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-download"></i> Создать отчет
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Установка текущей даты по умолчанию
+        document.addEventListener('DOMContentLoaded', function() {
+            const orderDateInput = document.getElementById('orderDate');
+            if (orderDateInput && !orderDateInput.value) {
+                const now = new Date();
+                now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+                orderDateInput.value = now.toISOString().slice(0, 16);
+            }
+        });
+    </script>
+</body>
+</html>
+

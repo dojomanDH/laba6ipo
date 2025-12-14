@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма создания отчета о запчастях</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-warning">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-box-seam"></i> СТО Reports
+            </a>
+            <a href="/" class="btn btn-light btn-sm">
+                <i class="bi bi-house"></i> Главная
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-12">
+                <div class="card shadow">
+                    <div class="card-header bg-warning text-dark">
+                        <h3 class="mb-0">
+                            <i class="bi bi-box-seam"></i> Форма создания отчета о запчастях на складе
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <form action="/reports/parts" method="post" id="partsForm">
+                            <div id="partsContainer">
+                                <!-- Первая запчасть -->
+                                <div class="card mb-3 part-item">
+                                    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                                        <h5 class="mb-0">Запчасть #1</h5>
+                                        <button type="button" class="btn btn-sm btn-danger remove-part" style="display:none;">
+                                            <i class="bi bi-trash"></i> Удалить
+                                        </button>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-4 mb-3">
+                                                <label class="form-label">Название <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-control" name="partNames" required>
+                                            </div>
+                                            <div class="col-md-3 mb-3">
+                                                <label class="form-label">Артикул</label>
+                                                <input type="text" class="form-control" name="partNumbers">
+                                            </div>
+                                            <div class="col-md-3 mb-3">
+                                                <label class="form-label">Производитель</label>
+                                                <input type="text" class="form-control" name="manufacturers">
+                                            </div>
+                                            <div class="col-md-2 mb-3">
+                                                <label class="form-label">Цена (₽) <span class="text-danger">*</span></label>
+                                                <input type="number" step="0.01" class="form-control" name="partPrices" required>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-3 mb-3">
+                                                <label class="form-label">Количество <span class="text-danger">*</span></label>
+                                                <input type="number" class="form-control" name="stockQuantities" min="0" required>
+                                            </div>
+                                            <div class="col-md-9 mb-3">
+                                                <label class="form-label">Описание</label>
+                                                <input type="text" class="form-control" name="partDescriptions">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4">
+                                <div>
+                                    <button type="button" class="btn btn-info" id="addPartBtn">
+                                        <i class="bi bi-plus-circle"></i> Добавить запчасть
+                                    </button>
+                                </div>
+                                <div>
+                                    <a href="/" class="btn btn-secondary">
+                                        <i class="bi bi-arrow-left"></i> Назад
+                                    </a>
+                                    <button type="submit" class="btn btn-warning">
+                                        <i class="bi bi-download"></i> Создать отчет
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let partCounter = 1;
+
+        document.getElementById('addPartBtn').addEventListener('click', function() {
+            partCounter++;
+            const container = document.getElementById('partsContainer');
+            const newPart = document.querySelector('.part-item').cloneNode(true);
+            
+            // Обновить заголовок
+            newPart.querySelector('.card-header h5').textContent = 'Запчасть #' + partCounter;
+            
+            // Показать кнопку удаления
+            newPart.querySelector('.remove-part').style.display = 'block';
+            
+            // Очистить значения
+            newPart.querySelectorAll('input').forEach(input => {
+                input.value = '';
+            });
+            
+            container.appendChild(newPart);
+            
+            // Добавить обработчик удаления
+            newPart.querySelector('.remove-part').addEventListener('click', function() {
+                newPart.remove();
+            });
+        });
+
+        // Обработчики удаления для существующих элементов
+        document.querySelectorAll('.remove-part').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.closest('.part-item').remove();
+            });
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система формирования отчетов СТО</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-file-earmark-spreadsheet"></i> 
+                Система формирования отчетов СТО
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h2 class="mb-0">
+                            <i class="bi bi-file-earmark-spreadsheet"></i> 
+                            Выберите тип отчета
+                        </h2>
+                    </div>
+                    <div class="card-body">
+                        <p class="lead">Заполните форму с данными и создайте отчет в формате Excel</p>
+                        
+                        <div class="row g-3 mt-3">
+                            <div class="col-md-6">
+                                <div class="card h-100 border-primary">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-primary">
+                                            <i class="bi bi-file-text"></i> 
+                                            Отчет о заказе
+                                        </h5>
+                                        <p class="card-text">Подробный отчет о заказе на ремонт с информацией о клиенте, транспортном средстве, услуге и мастере.</p>
+                                        <a href="/reports/order-form" class="btn btn-primary">
+                                            <i class="bi bi-pencil-square"></i> Заполнить форму
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="card h-100 border-success">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-success">
+                                            <i class="bi bi-ticket-perforated"></i> 
+                                            Талон на обслуживание
+                                        </h5>
+                                        <p class="card-text">Компактный талон для клиента с основной информацией о заказе.</p>
+                                        <a href="/reports/ticket-form" class="btn btn-success">
+                                            <i class="bi bi-pencil-square"></i> Заполнить форму
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="card h-100 border-info">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-info">
+                                            <i class="bi bi-list-ul"></i> 
+                                            Список заказов
+                                        </h5>
+                                        <p class="card-text">Сводный отчет о заказах за последние 30 дней с итоговой статистикой.</p>
+                                        <form action="/reports/orders-list" method="post" class="d-inline">
+                                            <button type="submit" class="btn btn-info">
+                                                <i class="bi bi-download"></i> Скачать отчет
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="card h-100 border-warning">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-warning">
+                                            <i class="bi bi-box-seam"></i> 
+                                            Запчасти на складе
+                                        </h5>
+                                        <p class="card-text">Отчет о запчастях на складе с ценами, количеством и общей стоимостью.</p>
+                                        <a href="/reports/parts-form" class="btn btn-warning">
+                                            <i class="bi bi-pencil-square"></i> Заполнить форму
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
